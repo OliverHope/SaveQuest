@@ -1,0 +1,29 @@
+/* Signed financial changes are colored numbers, with neutral prices and cash flows. */
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {E,parse}=require('./test-harness.cjs');
+require('./reports.js');require('./orders.js');require('./investor.js');require('./hub-model.js');const M=globalThis.SaveQuestHubModel;
+const copy=value=>JSON.parse(JSON.stringify(value)),ok=result=>{assert.equal(result.error,null,result.error);return result.state;};
+let seed=ok(M.setPrototypeToolsAccess(M.initialState(),true));
+for(const id of ['pixel','green'])seed=ok(M.transact(seed,{kind:'buy',assetId:id,quantity:1,expectedTick:seed.tick,expectedPriceCents:seed.prices[id]}));
+for(const id of ['cloudline','nova'])seed=ok(M.setWatch(seed,id,true));
+for(let i=0;i<3;i++)seed=ok(M.advance(seed));
+const doc=new E('document');parse('<section id="sqb-market-view"></section>',doc);doc.createElement=tag=>new E(tag);doc.hidden=false;doc.visibilityState='visible';
+const context=vm.createContext({document:doc,window:new E('window'),console,setInterval:()=>1,clearInterval(){}});
+for(const name of ['practice.js','brand.js','reports.js','orders.js','investor.js','hub-model.js','hub-charts.js','hub.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+name,'utf8'),context,{filename:name});
+let writes=0;const hub=context.createFinancialHub(doc,{initialState:seed,now:()=>0,getModuleProgress:()=>3,onChange(){writes++;}});
+const query=selector=>{const el=doc.querySelector(selector);assert(el,selector);return el;},$=id=>query('#'+id),action=name=>query('[data-hub-action="'+name+'"]').click();
+function color(element,sign){assert(element);assert.equal(element.classList.contains('hub-positive'),sign>0);assert.equal(element.classList.contains('hub-negative'),sign<0);assert.match(element.textContent,sign>0?/^\+/:sign<0?/^−/:/^0(?:\.0+)?%?$/);assert.match(element.textContent,/^[+−]?\d[\d,.]*%?$/,'color wraps a number and its sign only');}
+function row(id){const el=query('.hub-asset-row[data-hub-asset="'+id+'"]'),history=seed.priceHistory[id],delta=Number(((history.at(-1)[1]/history.at(-2)[1]-1)*100).toFixed(1));color(el.querySelector('.hub-number-change'),Math.sign(delta));assert.equal(el.classList.contains('hub-positive')||el.classList.contains('hub-negative'),false);assert.equal(el.querySelector('.hub-quote b').className,'');assert.equal(el.querySelector('.hub-quote small').className,'');assert.match(el.querySelector('.hub-quote small').textContent,/last month$/);return el;}
+row('pixel');row('green');row('cloudline');row('nova');
+query('[data-hub-tab="market"]').click();for(const asset of M.catalog.filter(a=>['stocks','bonds','funds'].includes(a.category)))row(asset.id);
+for(const asset of M.catalog.filter(a=>a.category==='deposits'))assert.equal(query('.hub-asset-row[data-hub-asset="'+asset.id+'"]').querySelector('.hub-number-change'),null,'a deposit rate is not a price change');
+for(const [id,sign]of [['pixel',1],['green',-1],['med',0]]){query('.hub-asset-row[data-hub-asset="'+id+'"]').click();const field=$('hub-asset-conditions').querySelectorAll('dl div').find(el=>el.querySelector('dt').textContent==='Unrealized price change');color(field.querySelector('dd .hub-number-change'),sign);assert.equal(field.querySelector('dt').className,'');action('close-detail');}
+query('[data-hub-tab="money"]').click();action('open-history');for(const row of $('hub-secondary-content').querySelectorAll('.hub-history-row'))if(row.querySelector('h4').textContent==='Asset purchase'){assert.match(row.querySelector('strong').textContent,/^−/);assert.equal(row.querySelector('.hub-negative'),null,'paying for an asset is a neutral cash outflow, not an investment loss');}action('close-secondary');
+query('[data-hub-tab="market"]').click();query('.hub-asset-row[data-hub-asset="pixel"]').click();const toggle=$('hub-chart-asset-pixel-compare');toggle.checked=true;toggle.dispatchEvent({type:'change'});
+const output=$('hub-chart-asset-pixel-selected'),range=$('hub-chart-asset-pixel-cursor'),C=context.SaveQuestCharts,asset=C.assetSeries(seed,'pixel'),index=C.indexSeries(seed,M.catalog),before=copy(hub.getState()),beforeWrites=writes;
+const htmlDescriptor=Object.getOwnPropertyDescriptor(E.prototype,'innerHTML');let changes=0;Object.defineProperty(output,'innerHTML',{get(){return htmlDescriptor.get.call(this)},set(value){changes++;htmlDescriptor.set.call(this,value);}});
+for(const position of [0,asset.length-1,0]){range.value=String(position);range.dispatchEvent({type:'input'});const v=C.view({series:asset,indexSeries:index,window:'all',selectedMonth:asset[position][0],compare:true,assetName:'Pixel Studio',valueKind:'credits'}),point=v.compare.points.find(p=>p.tick===v.selected[0]),numbers=output.querySelectorAll('.hub-number-change');assert.equal(numbers.length,2);color(numbers[0],Math.sign(Number(point.assetPct.toFixed(2))));color(numbers[1],Math.sign(Number(point.indexPct.toFixed(2))));assert.equal(output.textContent,v.readout);assert.equal(range.getAttribute('aria-valuetext'),v.readout);const count=changes,first=numbers[0];range.dispatchEvent({type:'input'});assert.equal(changes,count,'unchanged cursor selection does not rewrite output');assert.equal(output.querySelector('.hub-number-change'),first);}
+assert.equal(writes,beforeWrites);assert.deepEqual(copy(hub.getState()),before,'historical selections change no economy');
+const css=fs.readFileSync(__dirname+'/hub.css','utf8');assert.match(css,/\.hub-positive\{color:var\(--sqb-green\)\}/);assert.match(css,/\.hub-negative\{color:var\(--sqb-red\)\}/);assert.match(css,/font-size:16px/);assert.match(css,/\.hub-chart-selected\{[^}]*font-size:14px/);
+hub.destroy();console.log('PASS asset colors: numeric-only green/red/neutral changes in market, holdings, watchlist, detail and chart comparisons; explicit signs, neutral cash outflows, accessible/idempotent cursor and no economy writes.');

@@ -1,0 +1,15 @@
+#sq-boardgame .sqo-editor.hub-disclosure{margin:10px 0 0;padding:0;border-bottom:0}
+#sq-boardgame .sqo-editor.hub-disclosure>summary{font-size:15px;color:var(--sqb-accent);margin-bottom:4px}
+#sq-boardgame .sqo-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#sq-boardgame .hub .sqo-actions button.hub-secondary{flex:1 1 auto;padding:8px 10px;font-size:15px}
+#sq-boardgame .sqo-row,#sq-boardgame #sqo-hint,#sq-boardgame .sqo-feedback,#sq-boardgame .sqo-book summary span{font-size:14px;line-height:1.45;color:var(--sqb-muted);overflow-wrap:anywhere}
+#sq-boardgame .sqo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;font-variant-numeric:tabular-nums;border-top:1px solid var(--sqb-line)}
+#sq-boardgame .sqo-row b{display:block;color:var(--sqb-ink);font-size:15px}
+#sq-boardgame .sqo-row>span,#sq-boardgame .sqo-row button{flex:none}
+#sq-boardgame .sqo-row button{min-height:44px}
+#sq-boardgame .sqo-book summary span{display:block;color:var(--sqb-accent)}
+#sq-boardgame .sqo-book h4{margin:16px 0 8px}
+#sq-boardgame #sqo-hint,#sq-boardgame .sqo-feedback:not(:empty){margin:10px 0}
+#sq-boardgame .sqo-feedback.sqo-error{color:var(--hub-loss)}
+#sq-boardgame #sqo-estimate{margin:8px 0;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sq-boardgame .sqo-triggered{display:block;font-size:14px;color:var(--sqb-ink);overflow-wrap:anywhere}

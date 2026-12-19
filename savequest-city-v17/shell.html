@@ -1,0 +1,121 @@
+<div id="sq-boardgame">
+  <div class="sqb-app">
+    <header class="sqb-header">
+      <button class="sqb-brand cursor-interaction" type="button" data-action="city" aria-label="SaveQuest city"><span class="sqb-brand-mark" aria-hidden="true">S<span>Q</span></span><strong>SaveQuest</strong></button>
+      <nav class="sqb-bottom-nav" aria-label="Main navigation"><button type="button" data-action="city" class="sqb-nav-active cursor-interaction" aria-current="page"><i data-lucide="building-2" aria-hidden="true"></i><span>City</span></button><button type="button" data-action="market" class="cursor-interaction"><i data-lucide="landmark" aria-hidden="true"></i><span>Financial Hub</span></button></nav>
+      <div class="sqb-header-status"><span class="sqb-header-progress"><span id="sqb-total-progress">0 / 18</span><small>lessons</small></span><button type="button" id="sqb-news-open" class="sqb-news-open cursor-interaction"><i data-lucide="newspaper" aria-hidden="true"></i><span>News</span></button><button type="button" id="sqb-profile-open" class="sqb-profile-open cursor-interaction" aria-label="Profile and saved checklists"><span id="sqb-header-avatar" aria-hidden="true"></span></button></div>
+    </header>
+    <div id="sqb-sync-notice" class="sqb-sync-notice" hidden role="alert"><p id="sqb-sync-message"></p><button type="button" class="sqm-back cursor-interaction" id="sqb-sync-retry">Retry save</button></div>
+    <div id="sqb-completion-notice" class="sqb-completion-notice" hidden role="status" aria-live="polite"><span id="sqb-completion-art" aria-hidden="true"></span><span id="sqb-completion-message"></span><button type="button" class="sqb-notice-close cursor-interaction" id="sqb-dismiss-completion" aria-label="Dismiss completion message"><i data-lucide="x" aria-hidden="true"></i></button></div>
+    <main>
+      <section id="sqb-city-view" class="sqb-city-view" aria-label="Learning city">
+        <div class="sqb-market-strip" role="group" aria-label="City market this month">
+          <span class="sqb-market-month"><span>Month </span><b id="sqb-market-month"></b><span id="sqb-city-cycle"></span></span>
+          <button type="button" class="sqb-market-index cursor-interaction" id="sqb-market-index">
+            <span>Index</span><strong id="sqb-index-change"></strong>
+            <svg viewBox="0 0 74 24" aria-hidden="true" focusable="false"><path id="sqb-index-line" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+          <span class="sqb-market-rate">Policy rate <b id="sqb-market-rate"></b></span>
+          <span class="sqb-market-inflation">Inflation <b id="sqb-market-inflation"></b></span>
+          <button type="button" class="sqb-market-mover cursor-interaction" id="sqb-market-mover" hidden>
+            <span id="sqb-mover-logo" aria-hidden="true"></span><span id="sqb-mover-name"></span>
+            <strong id="sqb-mover-change"></strong><span id="sqb-mover-action"></span><i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="sqb-board-stage" id="sqb-board-stage"><div id="sqb-board-fallback" class="sqb-board-fallback"></div><div class="sqb-webgl-host" id="sqb-webgl-host" aria-label="Interactive three-dimensional learning city"></div></div>
+        <div class="sqb-city-footer">
+          <div><span class="sqb-footer-icon" id="sqb-footer-icon" aria-hidden="true"></span><span><strong id="sqb-footer-name">Where does my money go?</strong><small id="sqb-footer-subtitle">My Money</small></span></div>
+          <div class="sqb-city-actions">
+            <button type="button" class="sqb-challenges cursor-interaction" id="sqb-challenges" aria-label="Challenges" aria-haspopup="dialog"><i data-lucide="flag" aria-hidden="true"></i><span>Challenges</span></button>
+            <button class="sqb-primary sqb-primary-compact cursor-interaction" type="button" data-action="current"><span id="sqb-continue-label">Continue lesson</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </section>
+      <section id="sqb-building-view" class="sqb-building-view" hidden aria-label="Module building and lesson windows">
+        <div class="sqb-building-top"><button class="sqb-text-button cursor-interaction" type="button" data-action="city"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to city</button><span class="sqb-building-kind" id="sqb-building-kind" hidden></span></div>
+        <div class="sqb-building-heading"><h2 id="sqb-building-title" tabindex="-1">My Money</h2><p id="sqb-building-description"></p></div>
+        <div class="sqb-window-selectors" id="sqb-window-selectors" role="group" aria-label="Choose a lesson window"></div>
+        <article class="sqb-selected-lesson" id="sqb-selected-lesson" aria-labelledby="sqb-lesson-title">
+          <div class="sqb-lesson-copy">
+            <h3 id="sqb-lesson-title"></h3><p id="sqb-lesson-description"></p>
+            <button class="sqb-primary cursor-interaction" id="sqb-lesson-action" type="button"><span>Start lesson</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+            <button type="button" id="sqb-available-lesson" class="sqb-primary cursor-interaction" data-action="current" hidden>Continue available lesson</button>
+          </div>
+          <aside class="sqb-lesson-market" id="sqb-lesson-market" aria-labelledby="sqb-lesson-market-title" hidden>
+            <span id="sqb-lesson-mark" aria-hidden="true"></span>
+            <div>
+              <strong id="sqb-lesson-market-title"></strong> <b id="sqb-lesson-market-change" hidden></b>
+              <p id="sqb-lesson-market-example"></p>
+              <p id="sqb-module-unlock-note"></p>
+            </div>
+            <button type="button" id="sqb-open-deposit" class="sqb-available-lesson cursor-interaction" hidden>View deposit</button>
+            <button type="button" id="sqb-open-market-tool" class="sqb-available-lesson cursor-interaction" hidden>Open tool</button>
+            <button type="button" id="sqb-preview-tool" class="sqb-available-lesson cursor-interaction" hidden>View quote</button>
+            <div class="sqb-reserve-sample" id="sqb-reserve-sample" hidden>
+              <label for="sqb-reserve-percent">Practice reserve</label>
+              <input type="range" min="0" max="100" step="5" value="20" id="sqb-reserve-percent" class="cursor-interaction">
+              <output for="sqb-reserve-percent" id="sqb-reserve-result"></output>
+            </div>
+          </aside>
+        </article>
+      </section>
+      <section class="sqb-market-view" id="sqb-market-view" hidden aria-label="Financial Hub"></section>
+    </main>
+
+<dialog id="sqk-dialog" class="sqm-dialog sqk-dialog" aria-labelledby="sqk-title">
+      <div class="sqm-top"><span id="sqk-meta">BANK &amp; SAVINGS</span><button type="button" class="sqb-close cursor-interaction" id="sqk-close" aria-label="Close bank lesson"><i data-lucide="x" aria-hidden="true"></i></button></div>
+      <div class="sqm-progress-head"><span id="sqk-step"></span></div><div class="sqm-progress-track"><div id="sqk-progress"></div></div>
+      <div id="sqk-art" class="sqm-art" aria-hidden="true"></div><h3 id="sqk-title"></h3><div id="sqk-body"></div><p id="sqk-feedback" class="sqm-feedback" aria-live="polite"></p>
+      <div class="sqm-actions"><button type="button" id="sqk-back" class="sqm-back">Back</button><button type="button" id="sqk-next" class="sqb-primary">Continue</button></div>
+    </dialog>
+<dialog id="sqs-dialog" class="sqm-dialog sqs-dialog" aria-labelledby="sqs-title">
+      <div class="sqm-top"><span id="sqs-meta">SAFETY SIDE QUEST</span><button type="button" class="sqb-close cursor-interaction" id="sqs-close" aria-label="Close safety lesson">×</button></div>
+      <div class="sqm-progress-head"><span id="sqs-step"></span></div><div class="sqm-progress-track"><div id="sqs-progress"></div></div>
+      <div id="sqs-art" class="sqm-art" aria-hidden="true"></div><h3 id="sqs-title"></h3><div id="sqs-body"></div><p id="sqs-feedback" class="sqm-feedback" aria-live="polite"></p>
+      <div class="sqm-actions"><button type="button" id="sqs-back" class="sqm-back">Back</button><button type="button" id="sqs-next" class="sqb-primary">Continue</button></div>
+    </dialog>
+<dialog id="sqb-profile-dialog" class="sqm-dialog" aria-labelledby="sqb-profile-title">
+  <div class="sqm-top"><h3 id="sqb-profile-title">Profile</h3><button type="button" class="sqb-close cursor-interaction" id="sqb-profile-close" aria-label="Close profile">×</button></div>
+  <form id="sqb-profile-form" class="sqb-profile-form">
+    <div class="sqb-profile-identity"><span id="sqb-profile-avatar-preview" aria-hidden="true"></span><label for="sqb-profile-name">Display name<input id="sqb-profile-name" name="displayName" type="text" minlength="2" maxlength="24" autocomplete="nickname" required aria-describedby="sqb-profile-feedback"></label></div>
+    <fieldset class="sqb-avatar-fieldset"><legend>Choose an avatar</legend><div class="sqb-avatar-grid" id="sqb-avatar-options"></div></fieldset>
+    <button type="submit" class="sqb-primary sqb-primary-compact cursor-interaction" id="sqb-profile-save">Save profile</button>
+    <p id="sqb-profile-feedback" class="sqb-profile-feedback" role="status" aria-live="polite"></p>
+  </form>
+  <div class="sqb-profile-summary"><p id="sqb-profile-progress"></p><button type="button" id="sqb-profile-leaderboard" class="sqb-text-button cursor-interaction"><i data-lucide="trophy" aria-hidden="true"></i>Leaderboard</button></div>
+  <h4 class="sqb-profile-subtitle">Demonstrated skills</h4><ul id="sqb-profile-skills" class="sqb-skill-list"></ul><p id="sqb-profile-skills-empty" class="sqb-skills-empty">Complete a city practice task to demonstrate a skill.</p><h4 class="sqb-profile-subtitle" id="sqb-profile-checklist-title" hidden>Saved checklists</h4><div class="sqm-options" id="sqb-profile-checklists"></div>
+  <details class="sqb-about" id="sqb-prototype-settings"><summary class="cursor-interaction">Prototype settings</summary><button type="button" id="sqb-prototype-toggle" class="sqb-prototype-toggle cursor-interaction" aria-pressed="false"><i data-lucide="lock-keyhole-open" aria-hidden="true"></i><span>Unlock all lessons · prototype</span></button></details>
+  <details class="sqb-about"><summary class="cursor-interaction">About this practice</summary><p>All credits, companies, prices and news are fictional. One real minute equals one simulated month. The market keeps running when you leave it. You buy at the ask and sell at the bid. The gap between them is the spread.</p></details>
+</dialog>
+<dialog id="sqb-leaderboard-dialog" class="sqm-dialog sqb-leaderboard-dialog" aria-labelledby="sqb-leaderboard-title">
+  <div class="sqm-top"><h3 id="sqb-leaderboard-title">Leaderboard</h3><button type="button" class="sqb-close cursor-interaction" id="sqb-leaderboard-close" aria-label="Close leaderboard">×</button></div>
+  <p class="sqb-leaderboard-status" id="sqb-leaderboard-status" role="status" aria-live="polite" hidden></p>
+  <table class="sqb-leaderboard-table" id="sqb-leaderboard-table"><thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" aria-sort="descending" aria-label="Investment return, highest first">Return</th><th scope="col">Cash</th></tr></thead><tbody id="sqb-leaderboard-rows"></tbody></table>
+  <button type="button" id="sqb-leaderboard-refresh" class="sqm-back cursor-interaction">Refresh ranking</button>
+</dialog>
+<dialog id="sq3-dialog" class="sqm-dialog sq3-dialog" aria-labelledby="sq3-title">
+      <div class="sqm-top"><span id="sq3-meta">BORROW &amp; LEND</span><button type="button" class="sqb-close cursor-interaction" id="sq3-close" aria-label="Close borrowing lesson">×</button></div>
+      <div class="sqm-progress-head"><span id="sq3-step"></span></div><div class="sqm-progress-track"><div id="sq3-progress"></div></div>
+      <div id="sq3-art" class="sqm-art" aria-hidden="true"></div><h3 id="sq3-title"></h3><div id="sq3-body"></div><p id="sq3-feedback" class="sqm-feedback" aria-live="polite"></p>
+      <div class="sqm-actions"><button type="button" id="sq3-back" class="sqm-back">Back</button><button type="button" id="sq3-next" class="sqb-primary">Continue</button></div>
+    </dialog>
+<dialog id="sq4-dialog" class="sqm-dialog sq4-dialog" aria-labelledby="sq4-title">
+      <div class="sqm-top"><span id="sq4-meta">OWN A BUSINESS</span><button type="button" class="sqb-close cursor-interaction" id="sq4-close" aria-label="Close shares lesson">×</button></div>
+      <div class="sqm-progress-head"><span id="sq4-step"></span></div><div class="sqm-progress-track"><div id="sq4-progress"></div></div>
+      <div id="sq4-art" class="sqm-art" aria-hidden="true"></div><h3 id="sq4-title"></h3><div id="sq4-body"></div><p id="sq4-feedback" class="sqm-feedback" aria-live="polite"></p>
+      <div class="sqm-actions"><button type="button" id="sq4-back" class="sqm-back">Back</button><button type="button" id="sq4-next" class="sqb-primary">Continue</button></div>
+    </dialog>
+<dialog id="sq5-dialog" class="sqm-dialog sq5-dialog" aria-labelledby="sq5-title">
+      <div class="sqm-top"><span id="sq5-meta">BUILD A PORTFOLIO</span><button type="button" class="sqb-close cursor-interaction" id="sq5-close" aria-label="Close portfolio lesson">×</button></div>
+      <div class="sqm-progress-head"><span id="sq5-step"></span></div><div class="sqm-progress-track"><div id="sq5-progress"></div></div>
+      <div id="sq5-art" class="sqm-art" aria-hidden="true"></div><h3 id="sq5-title"></h3><div id="sq5-body"></div><p id="sq5-feedback" class="sqm-feedback" aria-live="polite"></p>
+      <div class="sqm-actions"><button type="button" id="sq5-back" class="sqm-back">Back</button><button type="button" id="sq5-next" class="sqb-primary">Continue</button></div>
+    </dialog>
+<dialog id="sqm-dialog" class="sqm-dialog" aria-labelledby="sqm-title">
+      <div class="sqm-top"><span id="sqm-meta">MY MONEY</span><button type="button" class="sqb-close cursor-interaction" id="sqm-close" aria-label="Close lesson"><i data-lucide="x" aria-hidden="true"></i></button></div>
+      <div class="sqm-progress-head"><span id="sqm-step"></span></div><div class="sqm-progress-track"><div id="sqm-progress"></div></div>
+      <div id="sqm-art" class="sqm-art" aria-hidden="true"></div><h3 id="sqm-title"></h3><div id="sqm-body"></div><p id="sqm-feedback" class="sqm-feedback" aria-live="polite"></p>
+      <div class="sqm-actions"><button type="button" id="sqm-back" class="sqm-back">Back</button><button type="button" id="sqm-next" class="sqb-primary">Continue</button></div>
+    </dialog>
+  </div>
+</div>

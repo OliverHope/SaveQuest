@@ -1,0 +1,62 @@
+/* A short list of missions, one open at a time. */
+#sq-boardgame .sqb-challenges:is([data-status="running"],[data-status="won"]){background:var(--sqb-highlight);color:var(--sqb-accent)}
+#sq-boardgame .sqb-challenges[data-status="won"] span::after{content:" ✓"}
+#sq-boardgame .sqi-shortcuts{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px;gap:8px 18px;flex-wrap:wrap;border-block:1px solid var(--sqb-line)}
+#sq-boardgame .hub .sqi-task-link,
+#sq-boardgame .hub .sqi-choice{background:none;color:var(--sqb-ink);border:0;display:flex;align-items:center;gap:12px;padding:12px 0;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+#sq-boardgame .hub .sqi-task-link{flex:1}
+#sq-boardgame .sqi-task-link>svg{color:var(--sqb-accent);flex:none}
+#sq-boardgame .sqi-task-link>span{display:flex;align-items:baseline;gap:2px 14px;flex-wrap:wrap;font-weight:600}
+#sq-boardgame .sqi-task-link small,
+#sq-boardgame .sqi-choice small,#sq-boardgame .sqi-sub,#sq-boardgame .sqi-period{display:block;color:var(--sqb-muted);font-size:14px;font-weight:400}
+#sq-boardgame .hub .sqi-choice{width:100%;padding:16px 4px;gap:16px}
+#sq-boardgame .sqi-choice+.sqi-choice{border-top:1px solid var(--sqb-line)}
+#sq-boardgame .sqi-choice small{margin-top:4px}
+#sq-boardgame .sqi-symbol{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:var(--sqb-highlight);color:var(--sqb-accent)}
+#sq-boardgame .sqi-period{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sq-boardgame .sqi-period span{font-size:21px;padding-left:4px;vertical-align:-1px}
+#sq-boardgame .hub .sqi-choice:hover,
+#sq-boardgame .hub .sqi-task-link:hover{color:var(--sqb-accent);background:var(--sqb-soft)}
+#sq-boardgame .sqi-heading{display:flex;align-items:center;gap:14px}
+#sq-boardgame .hub .sqi-heading h4{margin:0;font-size:21px}
+#sq-boardgame .sqi-time,
+#sq-boardgame .sqi-range>span,
+#sq-boardgame .sqi-plot figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+#sq-boardgame .sqi-time{margin-top:18px}
+#sq-boardgame .sqi-time strong,#sq-boardgame .sqi-range b{color:var(--sqb-accent)}
+#sq-boardgame .sqi-time>span{color:var(--sqb-muted)}
+#sq-boardgame .sqi-duration,#sq-boardgame .sqi-share{background:var(--sqb-soft);border-radius:8px;height:7px;overflow:hidden}
+#sq-boardgame .sqi-duration{margin:10px 0 18px}
+#sq-boardgame .sqi-duration>div,#sq-boardgame .sqi-share>span{height:100%;display:block;background:var(--sqb-accent);border-radius:inherit}
+#sq-boardgame .hub button.sqi-leave{color:var(--sqb-muted);font-size:14px;margin-top:8px}
+
+#sq-boardgame .sqi-sectors>div{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(50px,2fr) 4em;align-items:center;gap:14px;padding:5px 0;font-size:15px;overflow-wrap:anywhere}
+#sq-boardgame .sqi-sectors b{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+#sq-boardgame .sqi-replay{font-variant-numeric:tabular-nums}
+#sq-boardgame .sqi-sub{margin:8px 0}
+#sq-boardgame .sqi-replay select{display:block;width:100%;min-height:44px;background:var(--sqb-paper);border:1px solid var(--sqb-control-line);border-radius:8px;color:var(--sqb-ink);padding:6px 12px;font:inherit;font-size:16px;margin-top:6px;text-overflow:ellipsis}
+#sq-boardgame .sqi-range{display:block;margin:16px 0 0}
+#sq-boardgame .sqi-range input{accent-color:var(--sqb-accent);margin:0;min-height:44px;width:100%}
+#sq-boardgame .sqi-comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+#sq-boardgame .sqi-comparison small{display:block;line-height:1.45;color:var(--sqb-muted);font-size:14px}
+#sq-boardgame .sqi-comparison small:before{content:"";display:inline-block;width:16px;margin-right:6px;vertical-align:middle;border-top:3px solid var(--sqb-accent)}
+#sq-boardgame .sqi-comparison>div+div small:before{border-top:3px dashed var(--sqb-gold)}
+#sq-boardgame .sqi-comparison b{font-size:21px;font-weight:500;overflow-wrap:anywhere}
+#sq-boardgame .sqi-plot{margin:12px 0 0}
+#sq-boardgame .sqi-plot svg{display:block;width:100%;height:130px}
+#sq-boardgame .sqi-plot path{stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#sq-boardgame .sqi-plot .sqi-grid{stroke:var(--sqb-line);stroke-width:1}
+#sq-boardgame .sqi-real{stroke:var(--sqb-accent)}
+#sq-boardgame .sqi-sim{stroke:var(--sqb-gold);stroke-dasharray:6 6}
+#sq-boardgame .sqi-plot figcaption{font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .sqi-replay table{width:100%;text-align:right;font-size:14px;border-collapse:collapse}
+#sq-boardgame .sqi-replay :is(th,td){padding:6px 0;overflow-wrap:anywhere}
+#sq-boardgame .sqi-replay th:first-child{text-align:left}
+@media(max-width:480px){
+  #sq-boardgame .hub .sqi-choice{gap:9px;padding-inline:0}
+  #sq-boardgame .sqi-symbol{width:34px;height:36px;border-radius:9px}
+  #sq-boardgame .sqi-period{font-size:13px}
+  #sq-boardgame .sqi-period span{display:none}
+  #sq-boardgame .sqi-comparison b{font-size:18px}
+  #sq-boardgame .sqi-sectors>div{grid-template-columns: minmax(0,1.6fr) minmax(32px,1fr) 4em;gap:8px}
+}

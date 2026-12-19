@@ -1,0 +1,66 @@
+#sq-boardgame .sqd-dialog{max-width:660px;}
+#sq-boardgame .sqd-close{font-size:23px;line-height:1;font-weight:400;}
+#sq-boardgame .sqd-intro{font-size:13px;line-height:1.6;color:var(--sqb-muted);margin-top:10px;}
+#sq-boardgame .sqd-balances{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}
+#sq-boardgame .sqd-balances>div{background:var(--sqb-soft);border-radius:13px;padding:15px;display:grid;gap:7px;}
+#sq-boardgame .sqd-balances span{font-size:11px;color:var(--sqb-muted);line-height:1.4;}
+#sq-boardgame .sqd-balances strong{font-size:30px;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqd-funds-note{font-size:11px;line-height:1.6;color:var(--sqb-muted);margin-top:11px;}
+#sq-boardgame .sqd-notice{margin-top:17px;padding:13px 15px;border-radius:11px;background:var(--sqb-highlight);font-size:13px;line-height:1.65;}
+#sq-boardgame .sqd-offers{border:0;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:11px;min-width:0;}
+#sq-boardgame .sqd-offers legend{padding:0 0 11px;font-size:14px;font-weight:500;}
+#sq-boardgame .sqd-offer{position:relative;display:flex;align-items:flex-start;gap:10px;border:1px solid var(--sqb-line);border-radius:12px;padding:14px;cursor:pointer;min-width:0;}
+#sq-boardgame .sqd-offer:has(input:checked){border-color:var(--sqb-accent);background:var(--sqb-highlight);}
+#sq-boardgame .sqd-offer input{accent-color:var(--sqb-accent);width:16px;height:16px;margin:2px 0 0;flex:none;}
+#sq-boardgame .sqd-offer input:focus-visible{outline:2px solid var(--sqb-accent);outline-offset:4px;}
+#sq-boardgame .sqd-offer>span{display:grid;gap:8px;min-width:0;}
+#sq-boardgame .sqd-offer strong{font-size:14px;}
+#sq-boardgame .sqd-offer b{font-size:25px;line-height:1.1;}
+#sq-boardgame .sqd-offer small{font-size:11px;line-height:1.5;color:var(--sqb-muted);font-weight:400;}
+#sq-boardgame .sqd-offer b small{font-size:10px;}
+#sq-boardgame .sqd-amount-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;}
+#sq-boardgame .sqd-amount-row label{font-size:14px;line-height:1.5;}
+#sq-boardgame .sqd-amount-row label small{display:block;color:var(--sqb-muted);font-size:11px;margin-top:3px;}
+#sq-boardgame .sqd-amount-row input{width:128px;max-width:43%;flex:none;padding:11px 12px;border:1px solid var(--sqb-line);border-radius:10px;background:var(--sqb-paper);color:var(--sqb-ink);font:inherit;font-size:18px;text-align:right;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqd-amount-row input:focus-visible{outline:2px solid var(--sqb-accent);outline-offset:3px;}
+#sq-boardgame .sqd-error{font-size:12px;line-height:1.5;color:light-dark(#985034,#edb59a);margin-top:8px;}
+#sq-boardgame .sqd-error:empty{display:none;}
+#sq-boardgame .sqd-contract{margin-top:23px;}
+#sq-boardgame .sqd-dialog h4{font-size:14px;line-height:1.5;font-weight:500;margin:0;}
+#sq-boardgame .sqd-terms{margin:11px 0 0;padding:0 14px;border:1px solid var(--sqb-line);border-radius:12px;}
+#sq-boardgame .sqd-terms>div{display:grid;grid-template-columns:1fr 1.15fr;gap:15px;align-items:start;padding:9px 0;border-bottom:1px solid var(--sqb-line);font-size:12px;line-height:1.5;}
+#sq-boardgame .sqd-terms>div:last-child{border-bottom:0;}
+#sq-boardgame .sqd-terms dt{color:var(--sqb-muted);}
+#sq-boardgame .sqd-terms dd{margin:0;text-align:right;overflow-wrap:anywhere;}
+#sq-boardgame .sqd-outcomes{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px;}
+#sq-boardgame .sqd-outcomes>div{padding:14px;border-radius:12px;background:var(--sqb-soft);display:grid;align-content:start;gap:7px;}
+#sq-boardgame .sqd-outcomes>div:first-child{background:var(--sqb-highlight);}
+#sq-boardgame .sqd-outcomes span{font-size:12px;}
+#sq-boardgame .sqd-outcomes strong{font-size:27px;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqd-outcomes small{font-size:10px;line-height:1.5;color:var(--sqb-muted);}
+#sq-boardgame .sqd-time-note{font-size:11px;line-height:1.6;color:var(--sqb-muted);margin-top:11px;}
+#sq-boardgame .sqd-actions{display:flex;align-items:stretch;gap:10px;margin-top:19px;}
+#sq-boardgame .sqd-actions>.sqb-primary{justify-content:center;text-align:center;}
+#sq-boardgame .sqd-secondary{border:1px solid var(--sqb-line);border-radius:12px;background:var(--sqb-paper);padding:12px 15px;font-size:13px;min-height:46px;flex:none;}
+#sq-boardgame .sqd-active{margin-top:22px;background:var(--sqb-highlight);border-radius:13px;padding:15px;}
+#sq-boardgame .sqd-active-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#sq-boardgame .sqd-active-heading>span{font-size:11px;white-space:nowrap;}
+#sq-boardgame .sqd-time-track{height:5px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--sqb-accent),transparent 82%);margin-top:15px;}
+#sq-boardgame .sqd-time-track>span{display:block;height:100%;background:var(--sqb-accent);}
+#sq-boardgame .sqd-pending{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:12px;}
+#sq-boardgame .sqd-pending strong{font-size:20px;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqd-active>p{font-size:11px;line-height:1.6;color:var(--sqb-muted);margin-top:7px;}
+#sq-boardgame .sqd-close-review{margin-top:19px;border:1px solid var(--sqb-line);border-radius:13px;padding:15px;}
+#sq-boardgame .sqd-close-review>p{font-size:13px;line-height:1.65;margin-top:8px;}
+#sq-boardgame .sqd-close-review .sqd-actions{margin-top:14px;}
+#sq-boardgame .sqd-history{margin-top:27px;padding-top:20px;border-top:1px solid var(--sqb-line);}
+#sq-boardgame .sqd-history>p{font-size:11px;line-height:1.6;color:var(--sqb-muted);margin-top:6px;}
+#sq-boardgame .sqd-history ol{list-style:none;padding:0;margin:12px 0 0;}
+#sq-boardgame .sqd-history li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--sqb-line);padding:11px 0;}
+#sq-boardgame .sqd-history li>span:first-child{display:grid;gap:4px;min-width:0;}
+#sq-boardgame .sqd-history li strong{font-size:12px;line-height:1.5;}
+#sq-boardgame .sqd-history li small{font-size:10px;line-height:1.5;color:var(--sqb-muted);}
+#sq-boardgame .sqd-history-amount{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqd-history-interest-income .sqd-history-amount{color:var(--sqb-accent);}
+#sq-boardgame .sqd-history-learning-unlock .sqd-history-amount{font-size:10px;background:var(--sqb-highlight);color:var(--sqb-accent);padding:5px 7px;border-radius:6px;}
+@media(max-width:420px){#sq-boardgame .sqd-offer{padding:12px 10px;gap:7px;}#sq-boardgame .sqd-offer b{font-size:23px;}#sq-boardgame .sqd-offer b small{display:block;margin-top:3px;}#sq-boardgame .sqd-balances strong{font-size:27px;}#sq-boardgame .sqd-balances>div{padding:12px;}#sq-boardgame .sqd-terms{padding:0 11px;}#sq-boardgame .sqd-terms>div{grid-template-columns:1fr 1.1fr;gap:10px;font-size:11px;}#sq-boardgame .sqd-active-heading{align-items:flex-start;}#sq-boardgame .sqd-actions{flex-wrap:wrap;}#sq-boardgame .sqd-actions>.sqd-secondary{flex:1;}#sq-boardgame .sqd-outcomes>div{padding:12px;}#sq-boardgame .sqd-outcomes strong{font-size:25px;}}

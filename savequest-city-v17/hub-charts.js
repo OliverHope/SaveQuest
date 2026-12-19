@@ -1,0 +1,58 @@
+/* Historical views only. None of these functions advances the economy or places an order. */
+const SaveQuestCharts=(()=>{
+  'use strict';
+  const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const money=n=>(Number(n)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+  const rounded=n=>Number(Number(n||0).toFixed(2));
+  const signed=n=>{n=rounded(n);return (n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(2)+'%';};
+  const percentChange=n=>'<span class="hub-number-change'+(rounded(n)>0?' hub-positive':rounded(n)<0?' hub-negative':'')+'">'+signed(n)+'</span>';
+  const clean=points=>{const values=new Map();for(const p of Array.isArray(points)?points:[])if(Array.isArray(p)&&Number.isInteger(p[0])&&p[0]>=-12&&Number.isFinite(p[1])&&p[1]>0)values.set(p[0],p[1]);return [...values].sort((a,b)=>a[0]-b[0]);};
+  function assetSeries(state,id){return clean(state&&state.priceHistory&&state.priceHistory[id]).filter(p=>p[0]<=state.tick);}
+  function indexSeries(state,catalog){
+    const stocks=(catalog||globalThis.SaveQuestHubModel&&globalThis.SaveQuestHubModel.catalog||[]).filter(a=>a.category==='stocks'&&!a.future);if(stocks.length!==10)return [];
+    const maps=stocks.map(a=>new Map(assetSeries(state,a.id)));if(stocks.some(a=>!Number.isFinite(state.fundReferences[a.id])||state.fundReferences[a.id]<=0))return [];
+    return [...maps[0].keys()].filter(t=>maps.every(m=>m.has(t))).sort((a,b)=>a-b).map(t=>[t,100*stocks.reduce((sum,a,i)=>sum+maps[i].get(t)/state.fundReferences[a.id],0)/stocks.length]);
+  }
+  function windowSeries(points,window='all'){const data=clean(points);if(!data.length)return [];const months=window==='3'?3:window==='6'?6:null;return months===null?data:data.filter(p=>p[0]>=data.at(-1)[0]-months);}
+  function windows(points){const data=clean(points),span=data.length?data.at(-1)[0]-data[0][0]:0;return [{value:'3',label:'3 months',available:span>=3},{value:'6',label:'6 months',available:span>=6},{value:'all',label:'All available',available:true}];}
+  function comparison(asset,index,window='all'){
+    const indexMap=new Map(clean(index)),common=clean(asset).filter(p=>indexMap.has(p[0])),points=windowSeries(common,window);if(!points.length)return null;
+    const first=points[0],indexFirst=indexMap.get(first[0]);return {fromTick:first[0],toTick:points.at(-1)[0],points:points.map(p=>({tick:p[0],price:p[1],assetPct:(p[1]/first[1]-1)*100,indexPct:(indexMap.get(p[0])/indexFirst-1)*100})),assetChangePct:(points.at(-1)[1]/first[1]-1)*100,indexChangePct:(indexMap.get(points.at(-1)[0])/indexFirst-1)*100};
+  }
+  function selectAtRatio(points,ratio){const data=clean(points);if(!data.length)return null;const normalized=Math.max(0,Math.min(1,((Number.isFinite(Number(ratio))?Number(ratio):1)-14/680)/(1-28/680))),tick=data[0][0]+normalized*(data.at(-1)[0]-data[0][0]);return data.reduce((best,p)=>Math.abs(p[0]-tick)<Math.abs(best[0]-tick)?p:best,data[0])[0];}
+  function valueLabel(value,kind){return kind==='index'?Number(value).toFixed(2)+' points':money(value)+' credits per unit';}
+  function view(config){
+    const common=config.compare?comparison(config.series,config.indexSeries,'all'):null,options=windows(common?common.points.map(p=>[p.tick,p.price]):config.series),window=options.some(o=>o.value===config.window&&o.available)?config.window:'all';let points=windowSeries(config.series,window),compare=config.compare?comparison(config.series,config.indexSeries,window):null;
+    if(compare)points=compare.points.map(p=>[p.tick,p.price]);if(!points.length)return {points:[],options,window};
+    const selected=config.selectedMonth==null?points.at(-1):points.reduce((best,p)=>Math.abs(p[0]-config.selectedMonth)<Math.abs(best[0]-config.selectedMonth)?p:best,points[0]);
+    const chartValues=compare?compare.points.flatMap(p=>[p.assetPct,p.indexPct]):points.map(p=>p[1]);let low=Math.min(...chartValues),high=Math.max(...chartValues);if(low===high){const room=compare?1:Math.max(1,high*.03);low-=room;high+=room;}
+    const first=points[0],last=points.at(-1),x=t=>first[0]===last[0]?340:14+(t-first[0])/(last[0]-first[0])*652,y=v=>174-(v-low)/(high-low)*136;
+    const selectedCompared=compare&&compare.points.find(p=>p.tick===selected[0]),selectedY=y(selectedCompared?selectedCompared.assetPct:selected[1]);
+    const prefix='Month '+selected[0]+' · '+valueLabel(selected[1],config.valueKind);
+    const readout=prefix+(selectedCompared?' · '+config.assetName+' '+signed(selectedCompared.assetPct)+', SaveQuest Index '+signed(selectedCompared.indexPct)+' since month '+first[0]:'');
+    const readoutHtml=selectedCompared?'<span>'+esc(prefix+' · '+config.assetName+' ')+'</span>'+percentChange(selectedCompared.assetPct)+'<span>, SaveQuest Index </span>'+percentChange(selectedCompared.indexPct)+'<span> since month '+first[0]+'</span>':esc(prefix);
+    return {points,options,window,compare,selected,index:points.indexOf(selected),fromTick:first[0],toTick:last[0],firstValue:first[1],lastValue:last[1],deltaPct:(last[1]/first[1]-1)*100,x,y,selectedX:x(selected[0]),selectedY,readout,readoutHtml};
+  }
+  function render(config){
+    const v=view(config),id=config.id;if(!v.points.length)return '<p class="hub-secondary-text">No recorded prices are available.</p>';
+    const line=values=>values.map((p,i)=>(i?'L':'M')+v.x(p[0]).toFixed(2)+' '+v.y(p[1]).toFixed(2)).join(' '),primary=v.compare?v.compare.points.map(p=>[p.tick,p.assetPct]):v.points;
+    const description=config.assetName+' recorded history, months '+v.fromTick+' to '+v.toTick+'. Start '+valueLabel(v.firstValue,config.valueKind)+', end '+valueLabel(v.lastValue,config.valueKind)+', price change '+signed(v.deltaPct)+'.'+(v.compare?' Compared with the SaveQuest Index from the same first month. Price changes exclude income.':'');
+    const trades=(config.trades||[]).filter(e=>v.points.some(p=>p[0]===e.tick)),news=(config.news||[]).filter(e=>v.points.some(p=>p[0]===e.tick));
+    const tradeText=trades.map(e=>(e.kind==='buy'?'Bought ':'Sold ')+e.quantity+' at month '+e.tick+' for '+money(e.amountCents)+' credits.').join(' ');
+    const tradeMarks=trades.map(e=>{const p=primary.find(p=>p[0]===e.tick),x=v.x(e.tick),y=v.y(p[1]);return '<path class="hub-chart-trade '+(e.kind==='buy'?'hub-chart-buy':'hub-chart-sell')+'" d="M'+x+' '+(e.kind==='buy'?y-7:y+7)+(e.kind==='buy'?'l-6 12h12Z':'l-6 -12h12Z')+'"><title>'+esc((e.kind==='buy'?'Bought ':'Sold ')+e.quantity+' in month '+e.tick)+'</title></path>';}).join('');
+    const newsMarks=news.map(e=>'<g class="hub-chart-news-marker" data-hub-chart-news="'+esc(config.key)+'" data-news-tick="'+e.tick+'"><line x1="'+v.x(e.tick)+'" x2="'+v.x(e.tick)+'" y1="24" y2="174"/><circle cx="'+v.x(e.tick)+'" cy="24" r="10"/><title>'+esc('Month '+e.tick+': '+e.title)+'</title></g>').join('');
+    const single=v.points.length===1;
+    const stories=news.slice().reverse().map(e=>'<button type="button" class="hub-link" data-hub-action="chart-news" data-news-tick="'+e.tick+'">Month '+e.tick+' · '+esc(e.title)+'</button>');
+    const newsList=stories.length?'<div class="hub-chart-stories" aria-label="Market stories in this history">'+stories[0]+
+      (stories.length>1?'<details id="'+id+'-stories" class="hub-disclosure"><summary>Earlier news ('+(stories.length-1)+')</summary>'+stories.slice(1).join('')+'</details>':'')+'</div>':'';
+    return '<section class="hub-price-chart" id="'+id+'" data-chart-key="'+esc(config.key)+'"><div class="hub-chart-heading"><h4>'+esc(config.title)+'</h4>'+(v.options.filter(o=>o.available).length>1?'<label class="hub-chart-window-label" for="'+id+'-window">History<select id="'+id+'-window" data-hub-chart-window="'+esc(config.key)+'">'+v.options.map(o=>'<option value="'+o.value+'" '+(o.value===v.window?'selected':'')+' '+(!o.available?'disabled':'')+'>'+o.label+'</option>').join('')+'</select></label>':'')+'</div>'+(config.subtitle?'<p class="hub-secondary-text">'+esc(config.subtitle)+'</p>':'')+'<p class="hub-chart-period"><strong id="'+id+'-window-value">'+valueLabel(v.lastValue,config.valueKind)+'</strong><span id="'+id+'-window-delta">'+percentChange(v.deltaPct)+'<span> · Months '+v.fromTick+'–'+v.toTick+'</span></span></p><svg id="'+id+'-surface" class="hub-price-surface" viewBox="0 0 680 190" data-hub-chart-surface="'+esc(config.key)+'" role="img" aria-label="'+esc(description)+'" aria-describedby="'+id+'-trades">'+(single?'':('<path class="hub-chart-line" d="'+line(primary)+'"/>'))+(v.compare?'<path class="hub-chart-index-line" d="'+line(v.compare.points.map(p=>[p.tick,p.indexPct]))+'"/>':'')+newsMarks+tradeMarks+'<line id="'+id+'-crosshair" class="hub-chart-crosshair" x1="'+v.selectedX+'" x2="'+v.selectedX+'" y1="34" y2="178"/><circle id="'+id+'-point" class="hub-chart-point" cx="'+v.selectedX+'" cy="'+v.selectedY+'" r="5"/></svg><div class="hub-price-axis"><span>Month '+v.fromTick+'</span>'+(!single?'<span>Month '+v.toTick+'</span>':'<span>Only recorded month</span>')+'</div>'+(!single?'<label class="hub-chart-cursor-label" for="'+id+'-cursor"><span class="hub-sr-only">Historical month</span><input id="'+id+'-cursor" type="range" min="0" max="'+(v.points.length-1)+'" step="1" value="'+v.index+'" data-hub-chart-cursor="'+esc(config.key)+'" aria-valuetext="'+esc(v.readout)+'" '+(single?'disabled':'')+'></label>':'')+'<output id="'+id+'-selected" class="hub-chart-selected"'+(!single?' for="'+id+'-cursor"':'')+' data-month="'+v.selected[0]+'" data-value="'+v.selected[1]+'">'+v.readoutHtml+'</output>'+(config.allowCompare?'<label class="hub-chart-compare"><input id="'+id+'-compare" type="checkbox" data-hub-chart-compare="'+esc(config.key)+'" '+(config.compare?'checked':'')+'> Compare with SaveQuest Index</label>':'')+(v.compare?'<p class="hub-chart-legend"><span>Solid: '+esc(config.assetName)+'</span><span>Dashed: SaveQuest Index</span> · Price change excludes income</p>':'')+'<p id="'+id+'-trades" class="hub-sr-only">'+esc(tradeText||'No recent trades in this history window.')+'</p>'+(trades.length?'<p class="hub-secondary-text hub-chart-note">△ Bought · ▼ Sold</p>':'')+newsList+'</section>';
+  }
+  function depositForecast(state,offer,principalCredits){
+    const raw=String(principalCredits==null?'':principalCredits).trim();if(!offer||offer.category!=='deposits'||!/^\d+(?:\.\d{1,2})?$/.test(raw))return null;const principalCents=Math.round(Number(raw)*100);if(!Number.isSafeInteger(principalCents)||principalCents<=0||principalCents>1000000000000)return null;
+    const rateBps=Math.max(0,offer.rateBps+state.macro.interestBps-800),interestCents=Math.round(principalCents*rateBps*offer.termTicks/120000);return {offerId:offer.id,name:offer.name,principalCents,rateBps,termTicks:offer.termTicks,openedTick:state.tick,maturityTick:state.tick+offer.termTicks,interestCents,returnCents:principalCents+interestCents,earlyReturnCents:principalCents,earlyInterestCents:0};
+  }
+  function compareDeposits(state,offers,principalCredits){if(!Array.isArray(offers)||offers.length!==2||!offers[0]||!offers[1]||offers[0].id===offers[1].id)return {error:'Choose two different deposit offers.',offers:[]};const projections=offers.map(o=>depositForecast(state,o,principalCredits));if(projections.some(p=>!p))return {error:'Enter a positive amount with at most two decimals.',offers:[]};return {error:null,principalCents:projections[0].principalCents,offers:projections};}
+  return Object.freeze({assetSeries,indexSeries,windowSeries,windows,comparison,selectAtRatio,valueLabel,view,render,depositForecast,compareDeposits});
+})();
+globalThis.SaveQuestCharts=SaveQuestCharts;
+if(typeof module==='object'&&module.exports)module.exports=SaveQuestCharts;

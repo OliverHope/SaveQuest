@@ -1,0 +1,63 @@
+#sq-boardgame .sqx-dialog{max-width:720px;width:calc(100% - 24px);overflow-x:hidden;box-sizing:border-box;}
+#sq-boardgame .sqx-dialog h3{margin:19px 0 0;}
+#sq-boardgame .sqx-dialog h4{font-size:17px;font-weight:600;line-height:1.4;margin:0;}
+#sq-boardgame .sqx-copy{font-size:12px;line-height:1.7;color:var(--sqb-muted);margin:10px 0 0;}
+#sq-boardgame .sqx-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 0;padding-bottom:15px;border-bottom:1px solid var(--sqb-line);}
+#sq-boardgame .sqx-tabs button{border:1px solid var(--sqb-line);border-radius:100px;padding:10px 14px;min-height:42px;font:inherit;font-size:12px;background:var(--sqb-paper);color:var(--sqb-muted);}
+#sq-boardgame .sqx-tabs button[aria-pressed=true]{border-color:var(--sqb-accent);background:var(--sqb-highlight);color:var(--sqb-ink);}
+#sq-boardgame .sqx-dialog button:disabled{opacity:.42;cursor:default;}
+#sq-boardgame .sqx-dialog :is(button,input,select):focus-visible{outline:2px solid var(--sqb-accent);outline-offset:3px;}
+#sq-boardgame .sqx-cash{display:grid;grid-template-columns:1fr auto;gap:5px 15px;align-items:center;margin-top:18px;padding:15px 17px;border-radius:13px;background:var(--sqb-soft);}
+#sq-boardgame .sqx-cash>span{font-size:12px;}
+#sq-boardgame .sqx-cash strong{font-size:28px;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqx-cash small{grid-column:1/-1;color:var(--sqb-muted);font-size:10px;line-height:1.6;}
+#sq-boardgame .sqx-notice{margin:16px 0 0;padding:13px 15px;border-radius:11px;background:var(--sqb-highlight);font-size:12px;line-height:1.7;overflow-wrap:anywhere;}
+#sq-boardgame .sqx-instrument{margin-top:24px;padding-top:21px;border-top:1px solid var(--sqb-line);}
+#sq-boardgame .sqx-instrument-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;}
+#sq-boardgame .sqx-eyebrow{display:block;color:var(--sqb-muted);font-size:9px;letter-spacing:1.6px;margin-bottom:7px;}
+#sq-boardgame .sqx-quote{display:grid;gap:4px;text-align:right;flex:none;}
+#sq-boardgame .sqx-quote span{font-size:10px;color:var(--sqb-muted);}
+#sq-boardgame .sqx-quote strong{font-size:27px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqx-source{border-left:3px solid var(--sqb-accent);padding:11px 14px;background:var(--sqb-soft);margin-top:18px;border-radius:0 10px 10px 0;}
+#sq-boardgame .sqx-source strong{font-size:11px;line-height:1.6;display:block;}
+#sq-boardgame .sqx-source p{font-size:12px;line-height:1.7;color:var(--sqb-muted);margin:6px 0 0;}
+#sq-boardgame .sqx-ledger{padding:0 14px;margin:17px 0 0;border:1px solid var(--sqb-line);border-radius:12px;}
+#sq-boardgame .sqx-ledger>div{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0;border-bottom:1px solid var(--sqb-line);font-size:12px;line-height:1.55;}
+#sq-boardgame .sqx-ledger>div:last-child{border-bottom:0;}
+#sq-boardgame .sqx-ledger dt{color:var(--sqb-muted);}
+#sq-boardgame .sqx-ledger dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+#sq-boardgame .sqx-trade{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-top:19px;}
+#sq-boardgame .sqx-trade>label{display:grid;gap:7px;font-size:12px;}
+#sq-boardgame .sqx-trade input{width:93px;box-sizing:border-box;}
+#sq-boardgame .sqx-dialog :is(input,select){border:1px solid var(--sqb-line);border-radius:9px;padding:11px 10px;min-height:44px;background:var(--sqb-paper);color:var(--sqb-ink);font:inherit;font-size:16px;}
+#sq-boardgame .sqx-trade>div{display:flex;gap:9px;}
+#sq-boardgame .sqx-trade button{min-width:89px;justify-content:center;}
+#sq-boardgame .sqx-trade .sqb-primary{padding:12px 19px;}
+#sq-boardgame .sqx-event-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:20px;padding-top:17px;border-top:1px solid var(--sqb-line);}
+#sq-boardgame .sqx-event-row>span{font-size:11px;color:var(--sqb-muted);}
+#sq-boardgame .sqx-composition{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:16px;}
+#sq-boardgame .sqx-sector{padding:12px 10px;display:grid;gap:6px;border-radius:9px;background:var(--sqb-soft);font-size:11px;}
+#sq-boardgame .sqx-sector b{font-size:18px;font-weight:500;}
+#sq-boardgame .sqx-sector-1{background:color-mix(in srgb,#CDA4B9 25%,var(--sqb-paper));}
+#sq-boardgame .sqx-sector-2{background:color-mix(in srgb,#D7BA7B 25%,var(--sqb-paper));}
+#sq-boardgame .sqx-sector-3{background:color-mix(in srgb,#A8B5C9 25%,var(--sqb-paper));}
+#sq-boardgame .sqx-total{display:grid;gap:8px;margin-top:25px;}
+#sq-boardgame .sqx-total>span{font-size:12px;color:var(--sqb-muted);}
+#sq-boardgame .sqx-total strong{font-size:43px;line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums;}
+#sq-boardgame .sqx-total small{font-size:10px;color:var(--sqb-muted);line-height:1.5;}
+#sq-boardgame .sqx-allocation{display:flex;gap:3px;height:12px;overflow:hidden;border-radius:6px;margin-top:17px;background:var(--sqb-soft);}
+#sq-boardgame .sqx-allocation span{min-width:0;background:#99AD92;}
+#sq-boardgame .sqx-allocation .sqx-allocation-1{background:#D2B877;}
+#sq-boardgame .sqx-allocation .sqx-allocation-2{background:#C89179;}
+#sq-boardgame .sqx-allocation .sqx-allocation-3{background:#AD9ABB;}
+#sq-boardgame .sqx-allocation .sqx-allocation-4{background:#8AA8AF;}
+#sq-boardgame .sqx-section{margin-top:25px;padding-top:22px;border-top:1px solid var(--sqb-line);}
+#sq-boardgame .sqx-goals{display:grid;gap:10px;margin-top:14px;}
+#sq-boardgame .sqx-goals label{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center;font-size:12px;color:var(--sqb-muted);}
+#sq-boardgame .sqx-goals select{width:100%;min-width:0;}
+#sq-boardgame .sqx-plan{border:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 0;min-width:0;}
+#sq-boardgame .sqx-plan legend{font-size:11px;color:var(--sqb-muted);padding:0 0 12px;line-height:1.6;}
+#sq-boardgame .sqx-plan label{display:flex;flex-direction:column;justify-content:space-between;gap:7px;font-size:10px;line-height:1.5;min-width:0;}
+#sq-boardgame .sqx-plan input{width:100%;min-width:0;box-sizing:border-box;}
+#sq-boardgame .sqx-plan-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;}
+@media(max-width:480px){#sq-boardgame .sqx-tabs{gap:5px;}#sq-boardgame .sqx-tabs button{padding:9px 10px;font-size:11px;}#sq-boardgame .sqx-dialog{padding:23px 17px;}#sq-boardgame .sqx-instrument-heading{gap:12px;}#sq-boardgame .sqx-instrument-heading h4{font-size:16px;}#sq-boardgame .sqx-ledger{padding:0 11px;}#sq-boardgame .sqx-ledger>div{gap:10px;font-size:11px;}#sq-boardgame .sqx-composition{grid-template-columns:repeat(2,1fr);}#sq-boardgame .sqx-trade{gap:9px;}#sq-boardgame .sqx-trade>div{gap:6px;}#sq-boardgame .sqx-trade button{min-width:65px;padding:12px 13px;}#sq-boardgame .sqx-trade input{width:78px;}#sq-boardgame .sqx-event-row{align-items:flex-start;flex-direction:column;gap:10px;}#sq-boardgame .sqx-event-row button{width:100%;}#sq-boardgame .sqx-plan{grid-template-columns:repeat(2,1fr);}#sq-boardgame .sqx-plan label:last-child{grid-column:1/-1;}#sq-boardgame .sqx-goals label{grid-template-columns:.8fr 1fr;gap:8px;}#sq-boardgame .sqx-cash{padding:13px;}#sq-boardgame .sqx-quote strong{font-size:24px;}}

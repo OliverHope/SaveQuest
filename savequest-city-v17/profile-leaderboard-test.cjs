@@ -1,0 +1,42 @@
+/* Profile editing and the real shared/local ranking boundary. Offline DOM only. */
+'use strict';
+const assert=require('node:assert/strict'),vm=require('node:vm');
+const {makeHarness}=require('./test-harness.cjs');
+const copy=value=>JSON.parse(JSON.stringify(value));
+const fixture=patch=>({version:'module-buildings-city-v7',uiVersion:'city-financial-hub-v15',mainDone:0,sideDone:{flags:0,pause:0,security:0},active:'money:0',selected:'money',window:0,view:'city',prototypeAccess:false,prototypeDone:[],...patch});
+const query=(h,selector)=>{const value=h.doc.querySelector(selector);assert(value,selector);return value;};
+const name=(h,value)=>{h.$('sqb-profile-name').value=value;h.$('sqb-profile-name').dispatchEvent({type:'input'});};
+const flush=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
+
+(async()=>{
+  const h=makeHarness(fixture());assert.equal(h.saveCalls,0,'opening a fresh app does not write a snapshot');
+  h.click('sqb-profile-open');const options=h.$('sqb-avatar-options').children;assert.equal(options.length,8);
+  const Avatars=vm.runInContext('SaveQuestAvatars',h.context),shapes=Avatars.ids.map(id=>Avatars.icon(id).replace(/data-avatar="[^"]*"/g,''));assert.equal(new Set(shapes).size,8);
+  for(const button of options){assert.equal(button.type,'button');assert(button.getAttribute('aria-label'));assert.equal(button.querySelector('svg').getAttribute('aria-hidden'),'true');assert.equal(button.querySelectorAll('image,use').length,0);}
+  name(h,'  Алиса  ');query(h,'[data-avatar-choice="owl"]').click();h.$('sqb-profile-form').requestSubmit(h.$('sqb-profile-save'));
+  assert.deepEqual(copy(h.snap().profile),{name:'Алиса',avatar:'owl'});assert.match(h.text('sqb-profile-feedback'),/saved/);assert.equal(h.$('sqb-header-avatar').dataset.avatar,'owl');
+  const wallet=copy(h.snap().hubSimulation);name(h,'New name');query(h,'[data-avatar-choice="tiger"]').click();const field=h.$('sqb-profile-name');field.focus();h.advanceTime(60000);
+  assert.equal(h.$('sqb-profile-name'),field);assert.equal(h.doc.activeElement,field);assert.equal(field.value,'New name');assert.equal(query(h,'[data-avatar-choice="tiger"]').getAttribute('aria-pressed'),'true');assert.equal(h.snap().hubSimulation.tick,wallet.tick+1);assert.deepEqual(copy(h.snap().profile),{name:'Алиса',avatar:'owl'},'a draft is not silently committed');
+  name(h,'<script>');const writes=h.saveCalls;h.$('sqb-profile-form').requestSubmit(h.$('sqb-profile-save'));assert.equal(h.saveCalls,writes);assert.equal(h.$('sqb-profile-feedback').getAttribute('role'),'alert');
+  h.click('sqb-profile-close');h.click('sqb-profile-open');assert.equal(h.$('sqb-profile-name').value,'Алиса','closing discards an unsaved draft');
+  h.click('sqb-profile-leaderboard');assert.equal(h.$('sqb-profile-dialog').open,false);assert.equal(h.$('sqb-leaderboard-dialog').open,true);assert.equal(h.$('sqb-leaderboard-rows').children.length,1);assert.equal(h.text('sqb-leaderboard-status'),'');assert.equal(h.$('sqb-leaderboard-status').hidden,true);assert.equal(h.$('sqb-leaderboard-refresh').hidden,true);assert.match(h.text('sqb-leaderboard-rows'),/Алиса.*0\.00%.*1,000/);assert.doesNotMatch(h.text('sqb-leaderboard-rows'),/Alex|Sarah|Guest 2/);
+  h.click('sqb-leaderboard-close');query(h,'button[data-city-utility="leaderboard"]').click();assert.equal(h.$('sqb-leaderboard-dialog').open,true);h.click('sqb-leaderboard-close');
+  const saved=copy(h.snap()),reload=makeHarness(saved,{now:60000});assert.equal(reload.$('sqb-header-avatar').dataset.avatar,'owl');reload.click('sqb-profile-open');assert.equal(reload.$('sqb-profile-name').value,'Алиса');
+  reload.click('sqb-news-open');assert.equal(reload.$('sqb-profile-dialog').open,false);assert.equal(reload.$('hub-news-dialog').open,true);assert.equal(reload.$('sqb-market-view').hidden,true,'global news does not navigate away from the city');
+  assert.equal(reload.text('sqb-prototype-toggle').trim(),'Unlock all lessons · prototype');
+  console.log('PASS local profile: 8 local avatars, validation, explicit save/reload, draft/focus through global months, no fake ranking, city utility and separate global News.');
+
+  let pendingResolve,failSave=false,failRanking=false,serverProfile={id:'p1',name:'Lena',avatar:'cat'},profileWrites=0,rankingReads=0;
+  const online={mode:'shared-demo',getProfile:async()=>({...serverProfile}),saveProfile:async candidate=>{profileWrites++;if(failSave)throw Error('offline');await new Promise(resolve=>pendingResolve=resolve);serverProfile={...serverProfile,...candidate};return {...serverProfile};},getLeaderboard:async()=>{rankingReads++;if(failRanking)throw Error('offline');return {demo:true,participants:[{id:'p2',name:'Max',avatar:'bear',rank:1,investmentReturnPct:5,cashCredits:1005,demonstratedSkills:2,lessonsCompleted:6},{...serverProfile,rank:2,investmentReturnPct:0,cashCredits:1000,demonstratedSkills:0,lessonsCompleted:0}]};}};
+  const subscribers=new Set();online.subscribe=fn=>{subscribers.add(fn);return ()=>subscribers.delete(fn);};
+  const shared=makeHarness(fixture(),{online});await flush();assert.equal(shared.saveCalls,0,'profile hydration does not save on load');shared.click('sqb-profile-open');assert.equal(shared.$('sqb-profile-name').value,'Lena');name(shared,'Ника');query(shared,'[data-avatar-choice="rabbit"]').click();shared.$('sqb-profile-form').requestSubmit(shared.$('sqb-profile-save'));assert.equal(shared.$('sqb-profile-save').disabled,true);assert.equal(shared.$('sqb-profile-name').disabled,true);assert.equal(shared.saveCalls,0,'no successful local commit before server response');pendingResolve();await flush();assert.equal(profileWrites,1);assert.deepEqual(copy(shared.snap().profile),{name:'Ника',avatar:'rabbit'});assert.equal(shared.$('sqb-profile-save').disabled,false);
+  failSave=true;name(shared,'Uncommitted');shared.$('sqb-profile-form').requestSubmit(shared.$('sqb-profile-save'));await flush();assert.equal(shared.snap().profile.name,'Ника');assert.match(shared.text('sqb-profile-feedback'),/not saved/);assert.equal(shared.$('sqb-profile-name').value,'Uncommitted');
+  shared.click('sqb-profile-leaderboard');await flush();assert.equal(shared.$('sqb-leaderboard-rows').children.length,2);assert.equal(shared.$('sqb-leaderboard-status').hidden,true);assert.match(shared.$('sqb-leaderboard-rows').children[0].textContent,/Max/);assert.match(shared.$('sqb-leaderboard-rows').children[1].textContent,/Ника.*You/);assert.equal(shared.$('sqb-leaderboard-rows').children[1].getAttribute('aria-current'),'true');
+  const reads=rankingReads;shared.advanceTime(10000);await flush();assert.equal(rankingReads,reads+1);failRanking=true;shared.click('sqb-leaderboard-refresh');await flush();assert.match(shared.text('sqb-leaderboard-status'),/could not be refreshed/);assert.equal(shared.$('sqb-leaderboard-rows').children.length,2,'a failed request does not replace people with invented entries');shared.click('sqb-leaderboard-close');const closedReads=rankingReads;shared.advanceTime(20000);await flush();assert.equal(rankingReads,closedReads,'closed ranking does not keep polling');
+  for(const notify of subscribers)notify({type:'error',source:'profile',status:503});assert.equal(shared.$('sqb-sync-notice').hidden,true,'profile errors stay beside the form');
+  for(const notify of subscribers)notify({type:'error',source:'state',status:503});assert.equal(shared.$('sqb-sync-notice').hidden,false);assert.match(shared.text('sqb-sync-message'),/not saved online/);const retryWrites=shared.saveCalls;shared.click('sqb-sync-retry');await flush();assert.equal(shared.saveCalls,retryWrites+1);for(const notify of subscribers)notify({type:'state'});assert.equal(shared.$('sqb-sync-notice').hidden,true);
+  let reloadCalls=0;shared.context.window.location={reload(){reloadCalls++;}};for(const notify of subscribers)notify({type:'error',source:'state',status:409});assert.equal(shared.text('sqb-sync-retry'),'Reload page');shared.click('sqb-sync-retry');assert.equal(reloadCalls,1);
+  shared.emitWindow('pagehide',{persisted:true});shared.emitWindow('pageshow',{persisted:true});shared.advanceTime(60000);assert.equal(shared.snap().hubSimulation.tick,1,'returning from BFCache keeps the world alive');
+  for(const item of [h,reload,shared])item.emitWindow('pagehide');
+  console.log('PASS shared profile/ranking: committed responses only, recoverable failures, actual participants, stable education order, bounded polling and BFCache lifecycle.');
+})().catch(error=>{console.error(error);process.exitCode=1;});

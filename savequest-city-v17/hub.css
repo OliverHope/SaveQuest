@@ -1,0 +1,284 @@
+/* Financial Hub: paper, sage and clear financial decisions. */
+#sq-boardgame #sqb-market-view{padding:0;min-height:0}
+#sq-boardgame .hub{--hub-loss:var(--sqb-red,light-dark(#91462d,#f0ad93));padding:28px;font:inherit;font-size:16px;line-height:1.55;color:var(--sqb-ink)}
+#sq-boardgame .hub *,#sq-boardgame .hub *::before,#sq-boardgame .hub *::after{box-sizing:border-box}
+#sq-boardgame .hub h2,#sq-boardgame .hub h3,#sq-boardgame .hub h4{font-family:inherit;font-weight:500;line-height:1.3;letter-spacing:-.3px;overflow-wrap:anywhere}
+#sq-boardgame .hub h2{font-size:28px;margin:0}
+#sq-boardgame .hub h3{font-size:21px;margin:0}
+#sq-boardgame .hub h4{font-size:18px;margin:0 0 10px}
+#sq-boardgame .hub button,#sq-boardgame .hub input{font:inherit}
+#sq-boardgame .hub button{min-height:44px;touch-action:manipulation;cursor:pointer}
+#sq-boardgame .hub button:disabled{opacity:.5;cursor:default}
+#sq-boardgame .hub button:focus-visible,#sq-boardgame .hub input:focus-visible,#sq-boardgame .hub summary:focus-visible{outline:2px solid var(--sqb-accent);outline-offset:3px}
+#sq-boardgame .hub-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+#sq-boardgame .hub-demo{position:relative;flex:none;font-size:14px}
+#sq-boardgame .hub-demo>summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:8px 0 8px 12px;color:var(--sqb-muted)}
+#sq-boardgame .hub-demo>summary::-webkit-details-marker{display:none}
+#sq-boardgame .hub-demo>div{position:absolute;z-index:5;right:0;top:100%;width:min(288px,calc(100vw - 64px));padding:12px;background:var(--sqb-paper);border:1px solid var(--sqb-control-line,var(--sqb-ink));box-shadow:0 8px 24px var(--sqb-shadow);border-radius:8px}
+#sq-boardgame .hub #hub-prototype-tools{width:100%;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+#sq-boardgame .hub-tabs{display:flex;gap:24px;margin:0 0 28px;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-tabs>button{padding:8px 0 12px;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--sqb-muted);font-size:16px}
+#sq-boardgame .hub-tabs>button[aria-pressed="true"]{border-bottom-color:var(--sqb-accent);color:var(--sqb-ink);font-weight:600}
+#sq-boardgame .hub-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:end;margin:0 0 32px}
+#sq-boardgame .hub-hero-label,#sq-boardgame .hub-available>span{display:block;color:var(--sqb-muted);font-size:14px;margin-bottom:8px}
+#sq-boardgame .hub-balance{display:block;font-size:48px;line-height:1.12;font-weight:500;letter-spacing:-1.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sq-boardgame .hub-balance small{font-size:16px;letter-spacing:0;font-weight:400;color:var(--sqb-muted)}
+#sq-boardgame .hub-available>strong{display:block;font-size:30px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sq-boardgame .hub-available>small{display:block;font-size:14px;color:var(--sqb-muted);margin-top:7px}
+#sq-boardgame .hub-home-cta{margin:0 0 32px}
+#sq-boardgame .hub-section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:28px 0 8px}
+#sq-boardgame .hub .hub-primary,#sq-boardgame .hub .hub-secondary{min-height:44px;border-radius:7px;padding:10px 16px;font-size:16px;line-height:1.4;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#sq-boardgame .hub button.hub-primary{border:1px solid var(--sqb-accent);background:var(--sqb-accent);color:var(--sqb-accent-ink)}
+#sq-boardgame .hub button.hub-secondary{border:1px solid var(--sqb-control-line,var(--sqb-ink));background:var(--sqb-paper);color:var(--sqb-ink)}
+#sq-boardgame .hub button.hub-link{padding:8px 0;border:0;background:transparent;color:var(--sqb-accent);text-align:left;font-size:14px;line-height:1.4;text-decoration:underline;text-underline-offset:4px}
+#sq-boardgame .hub-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+#sq-boardgame .hub-context-actions{display:flex;gap:24px;flex-wrap:wrap;margin-top:28px;padding-top:12px;border-top:1px solid var(--sqb-line)}
+#sq-boardgame .hub-asset-list{margin:0 0 28px}
+#sq-boardgame .hub-asset-row{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:18px 0;border:0;border-bottom:1px solid var(--sqb-line);background:transparent;color:var(--sqb-ink);text-align:left}
+#sq-boardgame .hub-asset-name{flex:1;min-width:0}
+#sq-boardgame .hub-asset-name b{display:block;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+#sq-boardgame .hub-asset-name small{display:block;font-size:14px;color:var(--sqb-muted);margin-top:4px;line-height:1.4}
+#sq-boardgame .hub-quote{min-width:0;max-width:45%;text-align:right;font-variant-numeric:tabular-nums}
+#sq-boardgame .hub-quote b{display:block;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+#sq-boardgame .hub-quote small{display:block;font-size:14px;color:var(--sqb-muted);margin-top:4px;line-height:1.4;overflow-wrap:anywhere}
+#sq-boardgame .hub-filter{display:flex;gap:8px 20px;flex-wrap:wrap;margin-bottom:8px}
+#sq-boardgame .hub-filter>button{padding:6px 0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--sqb-muted);font-size:14px}
+#sq-boardgame .hub-filter>button[aria-pressed="true"]{border-bottom-color:var(--sqb-accent);color:var(--sqb-ink);font-weight:600}
+#sq-boardgame .hub-goal{padding:18px 0 24px;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-goal-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+#sq-boardgame .hub-goal-head h4{flex:1;min-width:0;margin:0;font-size:20px}
+#sq-boardgame .hub-goal-target{font-size:22px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:45%}
+#sq-boardgame .hub-goal-readiness{margin:10px 0 18px;font-size:16px}
+#sq-boardgame .hub-goal-reserved,#sq-boardgame .hub-goal-deadline{margin:0;color:var(--sqb-muted);font-size:14px}
+#sq-boardgame .hub-goal-progress{height:6px;overflow:hidden;border-radius:3px;background:var(--sqb-soft);margin:8px 0 10px}
+#sq-boardgame .hub-goal-progress>span{display:block;height:100%;background:var(--sqb-accent)}
+#sq-boardgame .hub-goal-controls{min-width:0;margin:20px 0 0;padding:0;border:0}
+#sq-boardgame .hub-deposit-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-deposit-row>div{flex:1;min-width:0}
+#sq-boardgame .hub-deposit-row h4{margin:0 0 4px;font-size:18px}
+#sq-boardgame .hub-deposit-row p{margin:0;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-disclosure{margin:24px 0;padding-bottom:16px;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-disclosure>summary{min-height:44px;padding:9px 0;font-size:16px;color:var(--sqb-ink);cursor:pointer}
+#sq-boardgame .hub-disclosure[open]>summary{margin-bottom:16px}
+#sq-boardgame .hub-copy{font-size:16px;line-height:1.6;color:var(--sqb-muted);margin:0 0 18px;min-width:0;overflow-wrap:anywhere}
+#sq-boardgame .hub-secondary-text{font-size:14px;line-height:1.5;color:var(--sqb-muted);margin:0 0 16px}
+#sq-boardgame .hub-ledger{margin:20px 0;padding:0}
+#sq-boardgame .hub-ledger>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(60px,auto);align-items:baseline;gap:20px;padding:11px 0;border-bottom:1px solid var(--sqb-line);font-size:14px}
+#sq-boardgame .hub-ledger dt{min-width:0;color:var(--sqb-muted);overflow-wrap:anywhere}
+#sq-boardgame .hub-ledger dd{margin:0;min-width:0;text-align:right;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sq-boardgame .hub-positive{color:var(--sqb-green)}
+#sq-boardgame .hub-negative{color:var(--sqb-red)}
+#sq-boardgame .hub-chart-figure{margin:20px 0 28px;color:var(--sqb-accent)}
+#sq-boardgame .hub-chart{display:block;width:100%;height:auto;max-height:160px}
+#sq-boardgame .hub-flow-marker{fill:var(--sqb-paper);stroke:currentColor;stroke-width:2}
+#sq-boardgame .hub-chart-figure figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-chart-flows{font-size:14px;line-height:1.55;color:var(--sqb-muted);margin:14px 0 0;overflow-wrap:anywhere}
+#sq-boardgame .hub-month-result{margin:28px 0;padding:16px 0;border-top:1px solid var(--sqb-line)}
+#sq-boardgame .hub-month-result h3,#sq-boardgame .hub-month-result h4{font-size:16px;margin:0 0 6px}
+#sq-boardgame .hub-month-result p{font-size:14px;line-height:1.55;color:var(--sqb-muted);margin:0;overflow-wrap:anywhere}
+#sq-boardgame .hub-news-card{padding:20px 0;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-news-card h4{font-size:20px;margin:0 0 12px}
+#sq-boardgame .hub-news-card>.hub-secondary-text{margin-bottom:8px}
+#sq-boardgame .hub-news-card .hub-disclosure{margin:12px 0 0;border-bottom:0;padding:0}
+#sq-boardgame .hub-review-part{padding:20px 0;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-review-part .hub-copy{margin:0}
+#sq-boardgame .hub-history-row{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-history-row>div{flex:1;min-width:0}
+#sq-boardgame .hub-history-row h4{font-size:16px;margin:0 0 5px}
+#sq-boardgame .hub-history-row p{font-size:14px;line-height:1.5;color:var(--sqb-muted);margin:0;overflow-wrap:anywhere}
+#sq-boardgame .hub-history-row>strong{font-size:16px;font-weight:500;text-align:right;font-variant-numeric:tabular-nums;max-width:40%;overflow-wrap:anywhere}
+#sq-boardgame .hub-dialog{width:calc(100% - 32px);max-width:600px;max-height:calc(100% - 32px);overflow:auto;border:1px solid var(--sqb-line);border-radius:12px;background:var(--sqb-paper);color:var(--sqb-ink);padding:24px;font:inherit;font-size:16px;line-height:1.55}
+#sq-boardgame .hub-dialog::backdrop{background:light-dark(#182c2288,#050b08bb)}
+#sq-boardgame .hub-learning-cue-host:empty{display:none}
+#sq-boardgame .hub-learning-cue{display:flex;align-items:center;gap:12px;margin:0 0 24px}
+#sq-boardgame .hub-learning-cue-art{display:block;flex:none;width:44px;height:44px;color:var(--sqb-accent)}
+#sq-boardgame .hub-learning-cue-art>svg{display:block;width:44px;height:44px}
+#sq-boardgame .hub-learning-cue p{font-size:16px;line-height:1.5;min-width:0;margin:0;overflow-wrap:anywhere}
+#sq-boardgame .hub-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+#sq-boardgame .hub-asset-top{justify-content:flex-end;margin-bottom:8px}
+#sq-boardgame .hub button.hub-icon-button{display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;padding:0;border:0;background:transparent;color:var(--sqb-ink);font-size:26px;line-height:1}
+#sq-boardgame #hub-detail-title,#sq-boardgame #hub-secondary-title{font-size:26px;line-height:1.3;margin:0 0 18px}
+#sq-boardgame #hub-secondary-title{margin:0}
+#sq-boardgame .hub-detail-price{font-size:36px;font-weight:500;line-height:1.2;letter-spacing:-.6px;margin:0 0 12px;overflow-wrap:anywhere}
+#sq-boardgame .hub-detail-price small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--sqb-muted)}
+#sq-boardgame .hub-key-conditions{font-size:16px;margin:0 0 20px;color:var(--sqb-ink);overflow-wrap:anywhere}
+#sq-boardgame .hub-owned{font-size:14px;color:var(--sqb-muted);margin:0 0 20px}
+#sq-boardgame .hub-trade-sides{display:flex;gap:10px;margin-bottom:20px}
+#sq-boardgame .hub-trade-sides>button{min-width:88px}
+#sq-boardgame .hub-trade-sides>button[aria-pressed="true"]{background:var(--sqb-highlight);border-color:var(--sqb-accent)}
+#sq-boardgame .hub-form{display:grid;gap:20px}
+#sq-boardgame .hub-form-inline{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#sq-boardgame .hub-field{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--sqb-muted);min-width:0}
+#sq-boardgame .hub-field input{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:1px solid var(--sqb-control-line,var(--sqb-ink));border-radius:6px;background:var(--sqb-paper);color:var(--sqb-ink);font-size:16px}
+#sq-boardgame .hub-field input[aria-invalid="true"]{border-color:var(--hub-loss)}
+#sq-boardgame .hub-field-error{font-size:14px;line-height:1.5;color:var(--hub-loss);margin:8px 0 16px;overflow-wrap:anywhere}
+#sq-boardgame .hub-live-summary{font-size:16px;font-weight:500;line-height:1.5;margin:20px 0 8px;overflow-wrap:anywhere}
+#sq-boardgame .hub-risk{font-size:16px;line-height:1.5;color:var(--hub-loss);margin:20px 0}
+#sq-boardgame .hub-locked{margin:20px 0}
+#sq-boardgame .hub-locked p{font-size:16px;color:var(--sqb-muted);margin:0 0 20px}
+#sq-boardgame .hub-system-notice,#sq-boardgame .hub-action-notice,#sq-boardgame .hub-receipt-line{font-size:14px;line-height:1.55;margin:0 0 22px;overflow-wrap:anywhere}
+#sq-boardgame .hub-system-notice{color:var(--hub-loss)}
+#sq-boardgame .hub-action-notice{color:var(--hub-loss)}
+#sq-boardgame .hub-receipt-line{color:var(--sqb-ink)}
+#sq-boardgame .hub-receipt{padding:12px 0 20px;border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-receipt h4{font-size:20px;margin:0 0 12px}
+#sq-boardgame .hub-receipt p{font-size:18px;line-height:1.6;margin:0;overflow-wrap:anywhere}
+#sq-boardgame .hub-field-error:empty,#sq-boardgame .hub-system-notice:empty,#sq-boardgame .hub-action-notice:empty,#sq-boardgame .hub-receipt-line:empty{display:none}
+#sq-boardgame .hub-sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:600px){#sq-boardgame .hub{padding:22px 18px}#sq-boardgame .hub-header h2{font-size:25px}#sq-boardgame .hub-hero{grid-template-columns:1fr;gap:20px}#sq-boardgame .hub-balance{font-size:42px}#sq-boardgame .hub-available>strong{font-size:26px}#sq-boardgame .hub-dialog{padding:20px}#sq-boardgame .hub-asset-row{gap:16px}#sq-boardgame .hub-deposit-row{align-items:flex-start;flex-direction:column;gap:4px}#sq-boardgame .hub-form-inline{grid-template-columns:1fr}#sq-boardgame #hub-detail-title,#sq-boardgame #hub-secondary-title{font-size:24px}#sq-boardgame .hub-actions{gap:10px}#sq-boardgame .hub-history-row{gap:14px}}
+@media(max-width:380px){#sq-boardgame .hub{padding:20px 14px}#sq-boardgame .hub-header{gap:12px}#sq-boardgame .hub-header h2{font-size:23px}#sq-boardgame .hub-asset-row{gap:12px}#sq-boardgame .hub-quote{max-width:43%}#sq-boardgame .hub-dialog{padding:18px}#sq-boardgame .hub-ledger>div{gap:12px}#sq-boardgame .hub .hub-primary,#sq-boardgame .hub .hub-secondary{padding:10px 12px}}
+@media(pointer:coarse){#sq-boardgame .hub button,#sq-boardgame .hub summary{min-height:44px}#sq-boardgame .hub button.hub-icon-button{min-width:44px}}
+/* Recorded history and contextual practice share the Hub's existing paper surface. */
+#sq-boardgame .hub select{font:inherit;min-height:44px;max-width:100%;padding:8px 32px 8px 10px;border:1px solid var(--sqb-control-line,var(--sqb-ink));border-radius:6px;background:var(--sqb-paper);color:var(--sqb-ink)}
+#sq-boardgame .hub select:focus-visible{outline:2px solid var(--sqb-accent);outline-offset:3px}
+#sq-boardgame .hub-company-mark{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;vertical-align:middle}
+#sq-boardgame .hub-company-mark>svg{display:block;width:32px;height:32px}
+#sq-boardgame .hub-branded-heading{display:flex;align-items:center;gap:12px;min-width:0}
+#sq-boardgame .hub-company-overview{margin:0 0 24px}
+#sq-boardgame .hub-company-overview>p{margin:0 0 12px;overflow-wrap:anywhere}
+#sq-boardgame .hub-price-chart{margin:24px 0 28px;padding:20px 0;border-top:1px solid var(--sqb-line);border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-chart-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+#sq-boardgame .hub-chart-heading h4{margin:0;min-width:0;font-size:18px}
+#sq-boardgame .hub-chart-window-label{display:flex;align-items:center;gap:8px;color:var(--sqb-muted);font-size:14px}
+#sq-boardgame .hub-chart-window-label select{font-size:14px}
+#sq-boardgame .hub-chart-period{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:12px 0;font-variant-numeric:tabular-nums}
+#sq-boardgame .hub-chart-period>strong{font-size:18px;font-weight:500;overflow-wrap:anywhere}
+#sq-boardgame .hub-chart-period>span{font-size:14px;color:var(--sqb-muted);text-align:right}
+#sq-boardgame .hub-price-surface{display:block;width:100%;height:auto;overflow:visible;color:var(--sqb-accent);touch-action:pan-y;cursor:crosshair}
+#sq-boardgame .hub-chart-line,#sq-boardgame .hub-chart-index-line{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#sq-boardgame .hub-chart-index-line{color:var(--sqb-ink);stroke-dasharray:6 5}
+#sq-boardgame .hub-chart-crosshair{stroke:var(--sqb-control-line,var(--sqb-ink));stroke-width:1;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+#sq-boardgame .hub-chart-point{fill:var(--sqb-paper);stroke:currentColor;stroke-width:2.5;vector-effect:non-scaling-stroke}
+#sq-boardgame .hub-chart-trade{fill:var(--sqb-paper);stroke:currentColor;stroke-width:2;vector-effect:non-scaling-stroke}
+#sq-boardgame .hub-chart-sell{fill:currentColor}
+#sq-boardgame .hub-chart-news-marker{cursor:pointer}
+#sq-boardgame .hub-chart-news-marker line{stroke:var(--sqb-control-line,var(--sqb-ink));stroke-width:1;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
+#sq-boardgame .hub-chart-news-marker circle{fill:var(--sqb-paper);stroke:var(--sqb-ink);stroke-width:2;vector-effect:non-scaling-stroke}
+#sq-boardgame .hub-price-axis{display:flex;justify-content:space-between;gap:16px;margin:4px 0 12px;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-chart-cursor-label{display:flex;flex-direction:column;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-chart-cursor-label input{display:block;width:100%;min-height:44px;margin:0;accent-color:var(--sqb-accent);cursor:pointer}
+#sq-boardgame .hub-chart-selected{display:block;min-height:24px;font-size:14px;color:var(--sqb-ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sq-boardgame .hub-chart-compare{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:12px;color:var(--sqb-muted);font-size:14px;cursor:pointer}
+#sq-boardgame .hub-chart-compare input{flex:none;width:20px;height:20px;accent-color:var(--sqb-accent)}
+#sq-boardgame .hub-chart-legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:var(--sqb-muted);margin:8px 0 0}
+#sq-boardgame .hub-chart-note{margin:12px 0 0}
+#sq-boardgame .hub-chart-stories{display:flex;flex-direction:column;align-items:flex-start;margin-top:10px}
+#sq-boardgame .hub-deposit-forecast{margin:24px 0 28px;padding:20px 0;border-top:1px solid var(--sqb-line);border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-forecast-timeline{display:flex;align-items:center;gap:16px;margin:22px 0;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-forecast-timeline>span{min-width:0;overflow-wrap:anywhere}
+#sq-boardgame .hub-forecast-timeline>span:last-child{text-align:right}
+#sq-boardgame .hub-forecast-timeline strong{display:block;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--sqb-ink)}
+#sq-boardgame .hub-forecast-timeline>i{flex:1;min-width:24px;border-top:3px dotted var(--sqb-control-line,var(--sqb-ink))}
+#sq-boardgame .hub-deposit-forecast>.hub-secondary-text{margin-bottom:0}
+#sq-boardgame .hub-deposit-compare>.hub-field{margin:20px 0}
+#sq-boardgame .hub-deposit-comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#sq-boardgame .hub-deposit-comparison-grid article{min-width:0}
+#sq-boardgame .hub-deposit-comparison-grid h4{font-size:16px}
+#sq-boardgame .hub-deposit-comparison-grid .hub-ledger>div{display:block;padding:9px 0}
+#sq-boardgame .hub-deposit-comparison-grid .hub-ledger dd{text-align:left;margin-top:3px}
+#sq-boardgame .hub-news-assets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#sq-boardgame .hub button.hub-news-asset{display:flex;align-items:center;gap:8px;min-height:44px;max-width:100%;padding:6px 10px;border:1px solid var(--sqb-control-line,var(--sqb-ink));border-radius:6px;background:var(--sqb-paper);color:var(--sqb-ink);font-size:14px;text-align:left}
+#sq-boardgame .hub-news-asset>span:last-child{min-width:0;overflow-wrap:anywhere}
+#sq-boardgame .hub-practice{margin:24px 0 28px;padding:20px 0;border-top:1px solid var(--sqb-line);border-bottom:1px solid var(--sqb-line)}
+#sq-boardgame .hub-practice[hidden]{display:none}
+#sq-boardgame .hub-practice>.hub-secondary-text{margin:0 0 6px}
+#sq-boardgame .hub-practice>h4{margin:0 0 10px}
+#sq-boardgame .hub-practice>p{margin:0 0 14px;overflow-wrap:anywhere}
+#sq-boardgame .hub-practice-progress{padding:0;list-style:none;margin:0 0 16px;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-practice-progress li{margin:6px 0;overflow-wrap:anywhere}
+#sq-boardgame .hub-practice-progress li[data-practice-done="true"]{color:var(--sqb-accent)}
+#sq-boardgame .hub-practice-choices{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:14px 0}
+#sq-boardgame .hub-practice-choices button{text-align:left}
+#sq-boardgame .hub-practice-question{margin-top:20px}
+#sq-boardgame .hub-practice-question p{margin:0 0 12px}
+#sq-boardgame .hub-practice-feedback{font-size:14px;color:var(--sqb-ink);margin:14px 0 0}
+#sq-boardgame .hub-practice-feedback:empty{display:none}
+@media(max-width:600px){#sq-boardgame .hub-chart-heading{align-items:flex-start}#sq-boardgame .hub-chart-window-label{align-items:flex-start;flex-direction:column;gap:4px}#sq-boardgame .hub-chart-period{align-items:flex-start;flex-direction:column;gap:4px}#sq-boardgame .hub-chart-period>span{text-align:left}#sq-boardgame .hub-history-row{align-items:flex-start}#sq-boardgame .hub-deposit-comparison-grid{gap:14px}}
+@media(max-width:380px){#sq-boardgame .hub-deposit-comparison-grid{grid-template-columns:1fr}#sq-boardgame .hub-chart-heading{flex-direction:column;gap:10px}#sq-boardgame .hub-chart-window-label{flex-direction:row;align-items:center}}
+
+#sq-boardgame .hub-news-host{display:contents;padding:0}
+#sq-boardgame #hub-news-title{font-size:26px;margin:0}
+
+#sq-boardgame .hub-clock-note{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--sqb-muted)}
+/* Live market, instrument tickets and portfolio scenarios */
+#sq-boardgame .hub-home-cta,#sq-boardgame .hub-facts,#sq-boardgame .hub-performance,#sq-boardgame .hub-spread{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+#sq-boardgame .hub-hero{margin-bottom:20px}
+#sq-boardgame .hub-performance{margin:0 0 24px;justify-content:space-between;font-size:15px;font-variant-numeric:tabular-nums}
+#sq-boardgame .hub-performance>span+span,#sq-boardgame .hub-spread{color:var(--sqb-muted);font-size:14px}
+#sq-boardgame .hub .hub-macro{border:0;padding:0;margin:0 0 8px}
+#sq-boardgame .hub-macro>summary{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:6px 0;font-size:14px;color:var(--sqb-muted);list-style:none;font-variant-numeric:tabular-nums}
+#sq-boardgame .hub-macro>summary::-webkit-details-marker{display:none}
+#sq-boardgame .hub-macro>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 4px auto}
+#sq-boardgame .hub-macro[open]>summary::after{transform:rotate(225deg);margin-bottom:0}
+#sq-boardgame .hub-macro>summary>:first-child,#sq-boardgame .hub-macro b,#sq-boardgame .hub-facts b,#sq-boardgame .hub-spread b{font-weight:600;color:var(--sqb-ink)}
+#sq-boardgame .hub-schedule{padding:0;margin:0 0 8px;list-style:none}
+#sq-boardgame .hub-schedule li{display:grid;grid-template-columns:6em 1fr auto;gap:12px;padding:10px 0;font-size:15px;border-bottom:1px solid var(--sqb-line);overflow-wrap:anywhere}
+#sq-boardgame .hub-schedule li span:first-child{color:var(--sqb-muted)}
+#sq-boardgame .hub-schedule li strong{font-weight:500;font-variant-numeric:tabular-nums}
+#sq-boardgame .hub-chart-stories .hub-disclosure{width:100%;margin:0;border-bottom:0;padding:0}
+#sq-boardgame .hub-chart-stories .hub-disclosure summary{margin:0;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-chart-stories .hub-link{display:block}
+#sq-boardgame .hub-price-chart{margin:10px 0 16px;padding:10px 0 14px;min-width:0}
+#sq-boardgame .hub-chart-heading,#sq-boardgame .hub-chart-period,#sq-boardgame .hub-price-chart>.hub-secondary-text{margin:0 0 6px}
+#sq-boardgame .hub-price-axis{margin:0}
+#sq-boardgame .hub-chart-stories,#sq-boardgame .hub-chart-compare{margin-top:0}
+#sq-boardgame .hub-calendar-label{color:var(--sqb-accent);margin-left:auto}
+#sq-boardgame .hub-macro>summary::after{margin-left:-10px}
+#sq-boardgame .hub-macro[open]>summary::after{margin-left:-10px}
+#sq-boardgame .hub-spread .is-fill{color:var(--sqb-ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--sqb-accent)}
+#sq-boardgame .hub-locked .hub-link{display:block;margin-top:8px}
+#sq-boardgame .hub-asset-row:hover{background:var(--sqb-soft)}
+#sq-boardgame .hub-chart-cursor-label input{min-height:32px}
+#sq-boardgame .hub-insight{margin:0 0 10px}
+#sq-boardgame .hub-facts{font-size:15px;font-variant-numeric:tabular-nums}
+#sq-boardgame .hub-study-link{margin-left:auto}
+#sq-boardgame .hub-insight p,#sq-boardgame .hub-company-overview p{font-size:14px;margin:0;color:var(--sqb-muted);line-height:1.45}
+#sq-boardgame .hub-company-overview p{display:inline}
+#sq-boardgame .hub-company-overview p+p::before{content:' '}
+#sq-boardgame .hub-company-overview{margin:0 0 16px}
+#sq-boardgame #hub-detail-title{margin:0 0 12px}
+#sq-boardgame .hub-detail-price,#sq-boardgame .hub-key-conditions{display:inline-block;margin:0 16px 2px 0;vertical-align:baseline}
+#sq-boardgame .hub-key-conditions{font-size:14px}
+#sq-boardgame .hub-trade-layout>*{min-width:0}
+#sq-boardgame .hub-ticket{padding:14px 0}
+#sq-boardgame .hub-ticket .hub-primary{width:100%}
+#sq-boardgame .hub-trade-sides{flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+#sq-boardgame .hub-spread{gap:4px 14px;font-variant-numeric:tabular-nums}
+#sq-boardgame .hub-owned{margin-bottom:10px}
+#sq-boardgame .hub-order-size{display:grid;grid-template-columns:minmax(68px,1fr) repeat(3,auto);gap:6px;align-items:end}
+#sq-boardgame .hub .hub-order-size button.hub-secondary{padding:6px 8px;min-height:48px;font-size:14px}
+#sq-boardgame .hub-live-summary{margin:12px 0 10px}
+#sq-boardgame .hub-ticket .hub-copy{font-size:14px;margin-bottom:12px}
+#sq-boardgame .hub-ticket .hub-copy:empty,#sq-boardgame .hub-stress p:empty{display:none}
+#sq-boardgame .hub-stress-inputs,#sq-boardgame .hub-shock-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 18px}
+#sq-boardgame .hub-stress-inputs label{min-width:0;font-size:14px;color:var(--sqb-muted)}
+#sq-boardgame .hub-stress-inputs input,#sq-boardgame .hub-stress-inputs select{display:block;width:100%;margin:4px 0 0;min-height:44px;font-size:16px;accent-color:var(--sqb-accent)}
+#sq-boardgame .hub-stress #hub-impact p{margin:0 0 4px}
+#sq-boardgame .hub-shock-result{background:var(--sqb-soft);border-radius:8px;padding:14px 16px;font-size:14px;overflow-wrap:anywhere}
+#sq-boardgame .hub-shock-result strong{display:block;font-variant-numeric:tabular-nums;font-weight:500;font-size:22px}
+@media(min-width:840px){
+  #sq-boardgame #hub-asset-dialog:has([data-hub-stage="input"] .hub-trade-layout){max-width:920px}
+  #sq-boardgame .hub-trade-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(296px,1fr);gap:28px;align-items:start}
+  #sq-boardgame .hub-trade-chart .hub-price-chart,#sq-boardgame .hub-trade-chart .hub-deposit-forecast{margin:0;border-bottom:0}
+  #sq-boardgame .hub-ticket{border-top:1px solid var(--sqb-line)}
+}
+@media(max-width:600px){
+  #sq-boardgame .hub-macro>summary{display:grid;grid-template-columns:1fr 1fr 12px;gap:6px}
+  #sq-boardgame .hub-macro>summary::after{grid-column:3;grid-row:1}
+  #sq-boardgame .hub-breadth{grid-row:1;grid-column:2}
+  #sq-boardgame .hub-macro>summary::after,#sq-boardgame .hub-macro[open]>summary::after{margin-left:0}
+  #sq-boardgame .hub-calendar-label{grid-column:1 / 3;margin-left:0}
+  #sq-boardgame .hub-macro>summary::after{grid-row:3}
+  #sq-boardgame .hub-macro>summary span{overflow-wrap:anywhere}
+  #sq-boardgame .hub-stress-inputs{grid-template-columns:minmax(0,1fr);gap:12px}
+  #sq-boardgame .hub-facts{gap:0 14px}
+  #sq-boardgame .hub-study-link{margin-left:0}
+  #sq-boardgame .hub-chart-period{flex-direction:row;flex-wrap:wrap}
+  #sq-boardgame .hub-chart-window-label{flex-direction:row;align-items:center}
+  #sq-boardgame .hub-price-chart{padding:8px 0;margin:10px 0}
+  #sq-boardgame .hub-ticket{padding:4px 0 10px}
+  #sq-boardgame .hub-schedule li{grid-template-columns:5.5em minmax(0,1fr);gap:4px 8px}
+  #sq-boardgame .hub-schedule li strong{grid-column:2}
+  #sq-boardgame .hub-shock-result{gap:10px;padding:10px}
+}
+@media(pointer:coarse){#sq-boardgame .hub-chart-cursor-label input{min-height:44px}}
